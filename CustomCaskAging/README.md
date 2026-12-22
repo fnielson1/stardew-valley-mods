@@ -10,7 +10,7 @@ Edit `config.json` in the mod's folder, or use [Generic Mod Config Menu](https:/
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| Cheese aging speed (`CheeseMultiplier`) | 1 | How many times faster than the base game cheese ages, from 0.1 to 100. 1 is the base game's speed, 2 takes half as long, 2.25 takes a little under half the time, and 0.5 takes twice as long. |
+| Cheese aging speed (`CheeseMultiplier`) | 1 | How many times faster than the base game cheese ages, from 0.25 to 10. 1 is the base game's speed, 2 takes half as long, 2.25 takes a little under half the time, and 0.5 takes twice as long. |
 | Goat cheese aging speed (`GoatCheeseMultiplier`) | 1 | The same, for goat cheese. |
 | Wine aging speed (`WineMultiplier`) | 1 | The same, for wine. |
 | Mead aging speed (`MeadMultiplier`) | 1 | The same, for mead. |
