@@ -4,10 +4,10 @@ namespace CustomCaskAging;
 internal class ModConfig
 {
     /// <summary>The lowest multiplier the mod accepts.</summary>
-    public const float MinMultiplier = 0.1f;
+    public const float MinMultiplier = 0.25f;
 
-    /// <summary>The highest multiplier the mod accepts. At 56 or more, wine reaches iridium after one night.</summary>
-    public const float MaxMultiplier = 100f;
+    /// <summary>The highest multiplier the mod accepts.</summary>
+    public const float MaxMultiplier = 10f;
 
     /// <summary>The default multiplier: the base game's speed.</summary>
     public const float DefaultMultiplier = 1f;
