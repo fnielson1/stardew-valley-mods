@@ -170,29 +170,50 @@ public class ModConfigTests
     }
 
     [Fact]
-    public void MustMatch_LaunchOnlyMod_IsRequired_EvenIfIgnored()
+    public void MustMatch_LaunchOnlyMod_CanBeIgnored_AndIsThenNotSynced()
     {
-        ModConfig config = new() { IgnoredModIds = new List<string> { "Ellibehr.ElliesIdealGreenhouse", "Pathoschild.Automate" } };
-        config.SetLaunchOnlyConfigMods(new[] { "Ellibehr.ElliesIdealGreenhouse" });
+        ModConfig config = new() { IgnoredModIds = new List<string> { "BisectHosting.BisectHosting" }, SyncedConfigModIds = new List<string> { "BisectHosting.BisectHosting" } };
+        config.SetLaunchOnlyConfigMods(new[] { "BisectHosting.BisectHosting" });
 
-        Assert.False(config.IsIgnored("Ellibehr.ElliesIdealGreenhouse"));
-        Assert.True(config.IsConfigSynced("Ellibehr.ElliesIdealGreenhouse"));
-        Assert.Equal(new[] { "Pathoschild.Automate" }, config.GetIgnoredModIds());
+        Assert.False(config.MustMatch("BisectHosting.BisectHosting"));
+        Assert.True(config.IsIgnored("BisectHosting.BisectHosting"));
+        Assert.False(config.IsConfigSynced("BisectHosting.BisectHosting"));
+        Assert.Equal(new[] { "BisectHosting.BisectHosting" }, config.GetIgnoredModIds());
+
+        config.SetConfigSynced("BisectHosting.BisectHosting", true);
+        Assert.False(config.IsConfigSynced("BisectHosting.BisectHosting"));
+        Assert.Empty(config.SyncedConfigModIds);
     }
 
     [Fact]
-    public void MustMatch_LaunchOnlyMod_CantBeIgnoredOrUnsynced()
+    public void MustMatch_RequiredLaunchOnlyMod_CantBeUnsynced_ButCanBeIgnored()
     {
-        ModConfig config = new() { IgnoredModIds = new List<string>(), UnsyncedConfigModIds = new List<string> { "Ellibehr.ElliesIdealGreenhouse" } };
+        ModConfig config = new() { IgnoredModIds = new List<string>() };
         config.SetLaunchOnlyConfigMods(new[] { "Ellibehr.ElliesIdealGreenhouse" });
 
-        config.SetIgnored("Ellibehr.ElliesIdealGreenhouse", true);
         config.SetConfigSynced("Ellibehr.ElliesIdealGreenhouse", false);
-
-        Assert.False(config.IsIgnored("Ellibehr.ElliesIdealGreenhouse"));
         Assert.True(config.IsConfigSynced("Ellibehr.ElliesIdealGreenhouse"));
-        Assert.Empty(config.IgnoredModIds);
         Assert.Empty(config.UnsyncedConfigModIds);
+
+        config.SetIgnored("Ellibehr.ElliesIdealGreenhouse", true);
+        Assert.True(config.IsIgnored("Ellibehr.ElliesIdealGreenhouse"));
+    }
+
+    [Fact]
+    public void MustMatch_IgnoredLaunchOnlyMod_WhichARequiredModNeeds_IsRequiredAndSynced()
+    {
+        ModConfig config = new() { IgnoredModIds = new List<string> { "Some.Framework" } };
+        config.SetLaunchOnlyConfigMods(new[] { "Some.Framework" });
+        config.SetModDependencies(new ModDependencies(new Dictionary<string, IEnumerable<string>>
+        {
+            ["Some.Mod"] = new[] { "Some.Framework" },
+            ["Some.Framework"] = new string[0]
+        }));
+
+        Assert.False(config.IsIgnored("Some.Framework"));
+        Assert.True(config.MustMatch("Some.Framework"));
+        Assert.True(config.IsConfigSynced("Some.Framework"));
+        Assert.Empty(config.GetIgnoredModIds());
     }
 
     [Fact]

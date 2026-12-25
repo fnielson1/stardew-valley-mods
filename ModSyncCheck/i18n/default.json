@@ -74,7 +74,8 @@
     "config.uninstall.dependents-too": "Also uninstall the mods which need it",
     "config.required.needed-by": "Always required as {{name}} needs this mod to load, and {{name}} is required.",
     "config.must-match.listed": "Always required as this mod breaks when players' configs differ.",
-    "config.must-match.launch-only": "Always required as this mod's config is only read at game launch.",
+    "config.must-match.launch-only": "Always synced when required, as this mod's config is only read at game launch.",
+    "config.sync-settings.launch-only-ignored": "Can't be synced unless required, as this mod's config is only read at game launch.",
     "config.sync-settings.never-synced": "The host's settings are never sent for this mod. Some mods are excluded because syncing their settings causes problems.",
     "config.required.tooltip": "{{name}} {{version}} by {{author}}\n{{id}}",
 
