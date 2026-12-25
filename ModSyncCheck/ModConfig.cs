@@ -92,18 +92,31 @@ internal class ModConfig
             || this.MustMatchModIds.Exists(id => ModConfig.IsSameId(id, modId));
     }
 
-    /// <summary>Get whether players must have a mod at the same version and use the host's settings for it, whatever the host chose, because the mod is listed in <see cref="BuiltInMustMatchModIds"/> or <see cref="MustMatchModIds"/>, or only reads its settings when the game starts.</summary>
+    /// <summary>Get whether players must have a mod whatever the host chose, because it's listed in <see cref="BuiltInMustMatchModIds"/> or <see cref="MustMatchModIds"/>.</summary>
+    /// <param name="modId">The unique mod ID.</param>
+    public bool IsAlwaysRequired(string modId)
+    {
+        return this.IsListedMustMatch(modId) && this.CanSyncConfig(modId);
+    }
+
+    /// <summary>Get whether players must have a mod at the same version and use the host's settings for it, because it's <see cref="IsAlwaysRequired"/>, or it's required and only reads its settings when the game starts.</summary>
     /// <param name="modId">The unique mod ID.</param>
     public bool MustMatch(string modId)
     {
-        return (this.IsListedMustMatch(modId) || this.IsLaunchOnlyConfigMod(modId)) && this.CanSyncConfig(modId);
+        if (this.IsAlwaysRequired(modId))
+            return true;
+
+        return
+            this.IsLaunchOnlyConfigMod(modId)
+            && this.CanSyncConfig(modId)
+            && (!this.IsListedIgnored(modId) || this.GetNeededBy(modId) != null);
     }
 
     /// <summary>Get whether a mod doesn't need to match.</summary>
     /// <param name="modId">The unique mod ID.</param>
     public bool IsIgnored(string modId)
     {
-        return !this.MustMatch(modId) && this.IsListedIgnored(modId) && this.GetNeededBy(modId) == null;
+        return !this.IsAlwaysRequired(modId) && this.IsListedIgnored(modId) && this.GetNeededBy(modId) == null;
     }
 
     /// <summary>Get whether a mod is listed as one which doesn't need to match, even if it must match anyway.</summary>
@@ -125,7 +138,7 @@ internal class ModConfig
     public IEnumerable<string> GetIgnoredModIds()
     {
         Dictionary<string, string> needed = this.GetNeededByRequired();
-        return this.IgnoredModIds.Where(id => !this.MustMatch(id) && !needed.ContainsKey(id.Trim())).ToList();
+        return this.IgnoredModIds.Where(id => !this.IsAlwaysRequired(id) && !needed.ContainsKey(id.Trim())).ToList();
     }
 
     /// <summary>Set whether a mod doesn't need to match.</summary>
@@ -133,7 +146,7 @@ internal class ModConfig
     /// <param name="ignored">Whether to ignore the mod.</param>
     public void SetIgnored(string modId, bool ignored)
     {
-        if (this.MustMatch(modId))
+        if (this.IsAlwaysRequired(modId))
             return;
 
         if (!ignored)
@@ -150,6 +163,10 @@ internal class ModConfig
             return false;
         if (this.MustMatch(modId))
             return true;
+
+        // the only other way here for a launch-only mod is that it's ignored, and players can't switch to our settings for it while the game is running
+        if (this.IsLaunchOnlyConfigMod(modId))
+            return false;
 
         return this.IsIgnored(modId)
             ? this.SyncedConfigModIds.Exists(id => ModConfig.IsSameId(id, modId))
@@ -180,7 +197,7 @@ internal class ModConfig
         // only a choice which differs from the default is kept, and there's no choice for a locked mod
         this.SyncedConfigModIds.RemoveAll(id => ModConfig.IsSameId(id, modId));
         this.UnsyncedConfigModIds.RemoveAll(id => ModConfig.IsSameId(id, modId));
-        if (this.MustMatch(modId))
+        if (this.MustMatch(modId) || this.IsLaunchOnlyConfigMod(modId))
             return;
         if (synced != this.IsConfigSynced(modId))
             (synced ? this.SyncedConfigModIds : this.UnsyncedConfigModIds).Add(modId);
@@ -201,7 +218,7 @@ internal class ModConfig
     /// <summary>Get the mods which required mods need to load, directly or through other mods, with the installed mod which needs each one directly.</summary>
     private Dictionary<string, string> GetNeededByRequired()
     {
-        return this.Dependencies.GetNeededBy(id => this.MustMatch(id) || !this.IsListedIgnored(id));
+        return this.Dependencies.GetNeededBy(id => this.IsAlwaysRequired(id) || !this.IsListedIgnored(id));
     }
 
     /// <summary>Get whether two unique mod IDs are equivalent.</summary>

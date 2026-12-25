@@ -138,12 +138,12 @@ internal class ConfigMenu
                 continue;
 
             // the values shown in the menu are only copied to the settings when the player saves
-            ModRow row = new() { Id = id, CanSync = this.Config.CanSyncConfig(id), MustMatch = this.Config.MustMatch(id), IsLaunchOnly = this.Config.IsLaunchOnlyConfigMod(id), CanUninstall = this.Uninstaller.CanUninstall(mod) };
+            ModRow row = new() { Id = id, CanSync = this.Config.CanSyncConfig(id), AlwaysRequired = this.Config.IsAlwaysRequired(id), IsLaunchOnly = this.Config.IsLaunchOnlyConfigMod(id), CanUninstall = this.Uninstaller.CanUninstall(mod) };
             this.Rows[id] = row;
             void Load()
             {
                 // a mod which is only required because another mod needs it keeps the player's own choice, for when that mod isn't required anymore
-                row.Required = row.MustMatch || !this.Config.IsListedIgnored(id);
+                row.Required = row.AlwaysRequired || !this.Config.IsListedIgnored(id);
                 row.Synced = this.Config.IsConfigSynced(id);
                 row.Uninstall = this.PendingUninstalls.Contains(id);
                 this.NeededBy = null;
@@ -268,9 +268,12 @@ internal class ConfigMenu
 
         // our settings are used for a required mod unless we choose otherwise, so that box follows this one until it's changed
         string? neededBy = this.GetNeededBy().GetValueOrDefault(row.Id);
-        if (!row.MustMatch && neededBy == null && this.Checkboxes.TryClick(spriteBatch, position))
+        // whether players use our settings is fixed for a mod which is always required, or only reads its settings when the game starts
+        bool syncLocked = row.AlwaysRequired || (row.CanSync && row.IsLaunchOnly);
+
+        if (!row.AlwaysRequired && neededBy == null && this.Checkboxes.TryClick(spriteBatch, position))
             this.ToggleRequired(row);
-        else if (row.CanSync && !row.MustMatch && this.Checkboxes.TryClick(spriteBatch, syncedPosition))
+        else if (row.CanSync && !syncLocked && this.Checkboxes.TryClick(spriteBatch, syncedPosition))
             row.Synced = !row.Synced;
         else if (row.CanUninstall && this.Checkboxes.TryClick(spriteBatch, uninstallPosition))
         {
@@ -280,18 +283,20 @@ internal class ConfigMenu
                 this.ConfirmUninstall(row);
         }
 
-        // a mod which only reads its settings when the game starts must always match, so both boxes are locked on; a mod which a required mod needs is locked on as required
-        this.Checkboxes.Draw(spriteBatch, position, row.MustMatch || row.Required || neededBy != null, enabled: !row.MustMatch && neededBy == null);
-        this.Checkboxes.Draw(spriteBatch, syncedPosition, row.MustMatch || (row.CanSync && row.Synced), enabled: row.CanSync && !row.MustMatch);
+        // a mod which is always required has both boxes locked on; a mod which a required mod needs is locked on as required
+        bool required = row.AlwaysRequired || row.Required || neededBy != null;
+        this.Checkboxes.Draw(spriteBatch, position, required, enabled: !row.AlwaysRequired && neededBy == null);
+        this.Checkboxes.Draw(spriteBatch, syncedPosition, syncLocked ? required : row.CanSync && row.Synced, enabled: row.CanSync && !syncLocked);
         this.Checkboxes.Draw(spriteBatch, uninstallPosition, row.Uninstall, enabled: row.CanUninstall);
 
         Vector2 size = new(ConfigCheckboxes.Size);
-        string? mustMatchKey = row.MustMatch ? (row.IsLaunchOnly ? "config.must-match.launch-only" : "config.must-match.listed") : null;
-        if (mustMatchKey == null && neededBy != null)
+        string? alwaysRequiredKey = row.AlwaysRequired ? "config.must-match.listed" : null;
+        string? syncLockedKey = alwaysRequiredKey ?? (syncLocked ? (required ? "config.must-match.launch-only" : "config.sync-settings.launch-only-ignored") : null);
+        if (alwaysRequiredKey == null && neededBy != null)
             this.SetHoverText(spriteBatch, position, size, () => this.Helper.Translation.Get("config.required.needed-by", new { name = this.GetModName(neededBy) }));
         else
-            this.SetHoverText(spriteBatch, position, size, mustMatchKey ?? "config.required.explanation");
-        this.SetHoverText(spriteBatch, syncedPosition, size, mustMatchKey ?? (row.CanSync ? "config.sync-settings.explanation" : "config.sync-settings.never-synced"));
+            this.SetHoverText(spriteBatch, position, size, alwaysRequiredKey ?? "config.required.explanation");
+        this.SetHoverText(spriteBatch, syncedPosition, size, syncLockedKey ?? (row.CanSync ? "config.sync-settings.explanation" : "config.sync-settings.never-synced"));
         this.SetHoverText(spriteBatch, uninstallPosition, size, "config.uninstall.explanation");
         Game1.activeClickableMenu?.drawMouse(spriteBatch);
     }
@@ -315,7 +320,7 @@ internal class ConfigMenu
     /// <summary>Get the mods which the mods ticked as required need to load, with the mod which needs each one directly.</summary>
     private Dictionary<string, string> GetNeededBy()
     {
-        return this.NeededBy ??= this.Dependencies.GetNeededBy(id => this.Rows.TryGetValue(id, out ModRow? row) && (row.MustMatch || row.Required));
+        return this.NeededBy ??= this.Dependencies.GetNeededBy(id => this.Rows.TryGetValue(id, out ModRow? row) && (row.AlwaysRequired || row.Required));
     }
 
     /// <summary>Tick or untick a mod as required, along with whether our settings are used for it and for the mods it needs which that makes required or not.</summary>
@@ -329,7 +334,7 @@ internal class ConfigMenu
 
         foreach (string id in before.Keys.Concat(after.Keys).Where(id => before.ContainsKey(id) != after.ContainsKey(id)))
         {
-            if (this.Rows.TryGetValue(id, out ModRow? needed) && !needed.MustMatch && !needed.Required)
+            if (this.Rows.TryGetValue(id, out ModRow? needed) && !needed.AlwaysRequired && !needed.Required)
                 needed.Synced = after.ContainsKey(id);
         }
     }
@@ -446,10 +451,10 @@ internal class ConfigMenu
         /// <summary>Whether the host's settings for the mod are allowed to be sent to players.</summary>
         public bool CanSync { get; init; }
 
-        /// <summary>Whether players must have the mod and use the host's settings for it whatever the host chooses, since it only reads its settings when the game starts. Both checkboxes are then always checked and can't be changed.</summary>
-        public bool MustMatch { get; init; }
+        /// <summary>Whether players must have the mod and use the host's settings for it whatever the host chooses. Both checkboxes are then always checked and can't be changed.</summary>
+        public bool AlwaysRequired { get; init; }
 
-        /// <summary>Whether the mod only reads its settings when the game starts, which is why it must match if <see cref="MustMatch"/> is set.</summary>
+        /// <summary>Whether the mod only reads its settings when the game starts, so players who must have it always use the host's.</summary>
         public bool IsLaunchOnly { get; init; }
 
         /// <summary>Whether joining players who have the mod use the host's settings for it.</summary>
