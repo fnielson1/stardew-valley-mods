@@ -19,7 +19,8 @@ internal class ModConfig
         "spacechase0.GenericModConfigMenu",
         "Bouhm.NPCMapLocations",
         "Pathoschild.LookupAnything",
-        "Annosz.UiInfoSuite2"
+        "Annosz.UiInfoSuite2",
+        "f4iTh.AdjustBabyChance"
     };
 
     /// <summary>When hosting, the unique IDs of ignored mods for which players who have both this mod and that one use your settings while they're in your game. Their settings files aren't changed.</summary>
