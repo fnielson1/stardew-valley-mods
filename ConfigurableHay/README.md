@@ -1,7 +1,7 @@
 # Configurable Hay
 Set how often and how much hay you get from cutting grass, and how much your Junimos get from harvesting wheat.
 
-It needs [SMAPI](https://smapi.io) and Stardew Valley 1.6.
+Download it from [Nexus Mods](https://www.nexusmods.com/stardewvalley/mods/57940). It needs [SMAPI](https://smapi.io) and Stardew Valley 1.6.
 
 ## Settings
 Edit `config.json` in the mod's folder, or use [Generic Mod Config Menu](https://www.nexusmods.com/stardewvalley/mods/5098) in game. The defaults are the base game's values.
