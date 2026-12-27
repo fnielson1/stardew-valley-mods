@@ -1,0 +1,14 @@
+{
+  "Name": "Configurable Hay",
+  "Author": "Frank Nielson",
+  "Version": "0.1.1",
+  "Description": "Set the hay chance for each scythe, how much hay grass gives, and the hay Junimos get from harvesting wheat.",
+  "UniqueID": "fnielson.ConfigurableHay",
+  "EntryDll": "ConfigurableHay.dll",
+  "MinimumApiVersion": "4.0.0",
+  "MinimumGameVersion": "1.6.0",
+  "UpdateKeys": [ "Nexus:57940" ],
+  "Dependencies": [
+    { "UniqueID": "spacechase0.GenericModConfigMenu", "IsRequired": false }
+  ]
+}

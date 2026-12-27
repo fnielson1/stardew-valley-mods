@@ -1,0 +1,17 @@
+{
+    // Generic Mod Config Menu
+    "config.basic-scythe.name": "Basic scythe hay chance",
+    "config.basic-scythe.desc": "Chance to get hay when you cut grass with the basic scythe. Winter cuts it to about a third, as in the base game.",
+    "config.golden-scythe.name": "Golden scythe hay chance",
+    "config.golden-scythe.desc": "Chance to get hay when you cut grass with the golden scythe. Winter cuts it to about a third, as in the base game.",
+    "config.iridium-scythe.name": "Iridium scythe hay chance",
+    "config.iridium-scythe.desc": "Chance to get hay when you cut grass with the iridium scythe. Winter cuts it to about a third, as in the base game.",
+    "config.hay-per-cut.name": "Hay per cut",
+    "config.hay-per-cut.desc": "How much hay you get from normal grass when a cut gives hay.",
+    "config.blue-grass-hay-per-cut.name": "Blue grass hay per cut",
+    "config.blue-grass-hay-per-cut.desc": "How much hay you get from blue grass when a cut gives hay.",
+    "config.junimo-wheat-chance.name": "Junimo wheat hay chance",
+    "config.junimo-wheat-chance.desc": "Chance that a Junimo harvesting wheat also takes hay to its hut. The base game's is 40%. In multiplayer, the host's setting counts.",
+    "config.junimo-wheat-amount.name": "Junimo wheat hay amount",
+    "config.junimo-wheat-amount.desc": "How much hay the Junimo takes to its hut when that happens. In multiplayer, the host's setting counts."
+}
