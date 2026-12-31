@@ -1,8 +1,8 @@
 {
-  "Name": "Custom Cask Aging",
+  "Name": "Brewing Speed",
   "Author": "Frank Nielson",
-  "Version": "0.3.0",
-  "Description": "Sets the aging rate of everything a cask takes, like wine, cheese, mead and beer, separately for each, and works alongside Custom Cask Mod.",
+  "Version": "0.4.0",
+  "Description": "Sets the speed of everything a cask or keg takes, like wine, cheese, mead and beer, separately for each, and works alongside Custom Cask Mod.",
   "UniqueID": "fnielson.CustomCaskAging",
   "EntryDll": "CustomCaskAging.dll",
   "MinimumApiVersion": "4.0.0",

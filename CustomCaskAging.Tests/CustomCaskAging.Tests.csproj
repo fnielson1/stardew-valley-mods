@@ -3,6 +3,7 @@
   <ItemGroup>
     <Compile Include="..\CustomCaskAging\ModConfig.cs" Link="ModConfig.cs" />
     <Compile Include="..\CustomCaskAging\CaskRules.cs" Link="CaskRules.cs" />
+    <Compile Include="..\CustomCaskAging\KegRules.cs" Link="KegRules.cs" />
   </ItemGroup>
 
 </Project>
