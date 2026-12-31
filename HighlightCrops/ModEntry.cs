@@ -20,6 +20,12 @@ internal sealed class ModEntry : Mod
     /// <summary>The colour of the highlight over a crop which is ready to harvest.</summary>
     private static readonly Color ReadyColor = Color.Violet;
 
+    /// <summary>The colour of the highlight over a tree which is waiting for a tapper.</summary>
+    private static readonly Color TappableColor = new(255, 191, 0);
+
+    /// <summary>The number of the growth stage at which a tree is fully grown.</summary>
+    private const int GrownTreeStage = 5;
+
     /// <summary>How opaque a highlighted tile's border is.</summary>
     private const float BorderOpacity = 0.8f;
 
@@ -93,7 +99,17 @@ internal sealed class ModEntry : Mod
 
         foreach ((Vector2 tile, TerrainFeature feature) in location.terrainFeatures.Pairs)
         {
-            if (feature is not HoeDirt dirt || !visible.Contains((int)tile.X, (int)tile.Y))
+            if (!visible.Contains((int)tile.X, (int)tile.Y))
+                continue;
+
+            if (feature is Tree tree)
+            {
+                if (this.ShouldHighlightTree(location, tile, tree))
+                    this.DrawHighlight(e.SpriteBatch, tile, ModEntry.TappableColor);
+                continue;
+            }
+
+            if (feature is not HoeDirt dirt)
                 continue;
 
             Crop? crop = dirt.crop;
@@ -108,6 +124,22 @@ internal sealed class ModEntry : Mod
             if (highlight)
                 this.DrawHighlight(e.SpriteBatch, tile, crop == null ? ModEntry.EmptyColor : ModEntry.ReadyColor);
         }
+    }
+
+    /// <summary>Get whether to highlight a tree.</summary>
+    /// <param name="location">The location containing the tree.</param>
+    /// <param name="tile">The tree's tile.</param>
+    /// <param name="tree">The tree.</param>
+    private bool ShouldHighlightTree(GameLocation location, Vector2 tile, Tree tree)
+    {
+        return HighlightRules.ShouldHighlightTree(
+            canBeTapped: tree.GetData()?.CanBeTapped() == true,
+            isGrown: tree.growthStage.Value >= ModEntry.GrownTreeStage,
+            isStump: tree.stump.Value,
+            hasObject: location.objects.ContainsKey(tile),
+            isSummerGreenRainTree: tree.isTemporaryGreenRainTree.Value && Game1.season == Season.Summer,
+            highlightTappable: this.Config.HighlightTappable
+        );
     }
 
     /// <summary>Draw a coloured square over a tile.</summary>

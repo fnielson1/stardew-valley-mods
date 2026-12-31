@@ -73,6 +73,14 @@ internal class ConfigMenu
             name: this.Text("config.highlight-ready.name"),
             tooltip: this.Text("config.highlight-ready.desc")
         );
+
+        menu.AddBoolOption(
+            mod: this.Manifest,
+            getValue: () => this.Config.HighlightTappable,
+            setValue: value => this.Config.HighlightTappable = value,
+            name: this.Text("config.highlight-tappable.name"),
+            tooltip: this.Text("config.highlight-tappable.desc")
+        );
     }
 
 
