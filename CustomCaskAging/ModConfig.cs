@@ -30,6 +30,30 @@ internal class ModConfig
     /// <summary>How many times faster than the base game beer ages.</summary>
     public float BeerMultiplier { get; set; } = ModConfig.DefaultMultiplier;
 
+    /// <summary>How many times faster than the base game a keg makes wine.</summary>
+    public float KegWineMultiplier { get; set; } = ModConfig.DefaultMultiplier;
+
+    /// <summary>How many times faster than the base game a keg makes juice.</summary>
+    public float KegJuiceMultiplier { get; set; } = ModConfig.DefaultMultiplier;
+
+    /// <summary>How many times faster than the base game a keg makes beer.</summary>
+    public float KegBeerMultiplier { get; set; } = ModConfig.DefaultMultiplier;
+
+    /// <summary>How many times faster than the base game a keg makes pale ale.</summary>
+    public float KegPaleAleMultiplier { get; set; } = ModConfig.DefaultMultiplier;
+
+    /// <summary>How many times faster than the base game a keg makes mead.</summary>
+    public float KegMeadMultiplier { get; set; } = ModConfig.DefaultMultiplier;
+
+    /// <summary>How many times faster than the base game a keg makes green tea.</summary>
+    public float KegGreenTeaMultiplier { get; set; } = ModConfig.DefaultMultiplier;
+
+    /// <summary>How many times faster than the base game a keg makes coffee.</summary>
+    public float KegCoffeeMultiplier { get; set; } = ModConfig.DefaultMultiplier;
+
+    /// <summary>How many times faster than the base game a keg makes vinegar.</summary>
+    public float KegVinegarMultiplier { get; set; } = ModConfig.DefaultMultiplier;
+
     /// <summary>Get the configured multiplier for one of the base game's cask rules, as written in the config.</summary>
     /// <param name="ruleId">The rule's ID, one of the base game's.</param>
     /// <returns>Returns the multiplier, or <c>null</c> if it isn't one of the base game's rules.</returns>
@@ -56,6 +80,34 @@ internal class ModConfig
         return configured.HasValue ? ModConfig.Clamp(configured.Value) : null;
     }
 
+    /// <summary>Get the configured multiplier for one of the base game's keg rules, as written in the config.</summary>
+    /// <param name="ruleId">The rule's ID, one of the base game's.</param>
+    /// <returns>Returns the multiplier, or <c>null</c> if it isn't one of the base game's rules.</returns>
+    public float? GetConfiguredKegMultiplier(string? ruleId)
+    {
+        return ruleId switch
+        {
+            "Default_Wine" => this.KegWineMultiplier,
+            "Default_Juice" => this.KegJuiceMultiplier,
+            "Default_Wheat" => this.KegBeerMultiplier,
+            "Default_Hops" => this.KegPaleAleMultiplier,
+            "Default_Honey" => this.KegMeadMultiplier,
+            "Default_TeaLeaves" => this.KegGreenTeaMultiplier,
+            "Default_CoffeeBeans" => this.KegCoffeeMultiplier,
+            "Default_Rice" => this.KegVinegarMultiplier,
+            _ => null
+        };
+    }
+
+    /// <summary>Get the multiplier for one of the base game's keg rules, limited to the range the mod accepts.</summary>
+    /// <param name="ruleId">The rule's ID.</param>
+    /// <returns>Returns the multiplier, or <c>null</c> if it isn't one of the base game's rules.</returns>
+    public float? GetEffectiveKegMultiplier(string? ruleId)
+    {
+        float? configured = this.GetConfiguredKegMultiplier(ruleId);
+        return configured.HasValue ? ModConfig.Clamp(configured.Value) : null;
+    }
+
     /// <summary>Limit a multiplier to the range the mod accepts, using the default for something which isn't a number.</summary>
     /// <param name="multiplier">The multiplier to limit.</param>
     public static float Clamp(float multiplier)
@@ -74,5 +126,13 @@ internal class ModConfig
         this.MeadMultiplier = ModConfig.DefaultMultiplier;
         this.PaleAleMultiplier = ModConfig.DefaultMultiplier;
         this.BeerMultiplier = ModConfig.DefaultMultiplier;
+        this.KegWineMultiplier = ModConfig.DefaultMultiplier;
+        this.KegJuiceMultiplier = ModConfig.DefaultMultiplier;
+        this.KegBeerMultiplier = ModConfig.DefaultMultiplier;
+        this.KegPaleAleMultiplier = ModConfig.DefaultMultiplier;
+        this.KegMeadMultiplier = ModConfig.DefaultMultiplier;
+        this.KegGreenTeaMultiplier = ModConfig.DefaultMultiplier;
+        this.KegCoffeeMultiplier = ModConfig.DefaultMultiplier;
+        this.KegVinegarMultiplier = ModConfig.DefaultMultiplier;
     }
 }

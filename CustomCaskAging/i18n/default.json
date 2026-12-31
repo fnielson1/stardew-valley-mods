@@ -1,5 +1,7 @@
 {
     // Generic Mod Config Menu
+    "config.section.casks": "Casks",
+    "config.section.kegs": "Kegs",
     "config.cheese.name": "Cheese aging speed",
     "config.cheese.desc": "How many times faster than the base game cheese ages in a cask. 1x is the base game's speed, 2x takes half as long, and 0.5x takes twice as long. It also applies to what's already in your casks.",
     "config.goat-cheese.name": "Goat cheese aging speed",
@@ -11,5 +13,21 @@
     "config.pale-ale.name": "Pale ale aging speed",
     "config.pale-ale.desc": "How many times faster than the base game pale ale ages in a cask. 1x is the base game's speed, 2x takes half as long, and 0.5x takes twice as long. It also applies to what's already in your casks.",
     "config.beer.name": "Beer aging speed",
-    "config.beer.desc": "How many times faster than the base game beer ages in a cask. 1x is the base game's speed, 2x takes half as long, and 0.5x takes twice as long. It also applies to what's already in your casks."
+    "config.beer.desc": "How many times faster than the base game beer ages in a cask. 1x is the base game's speed, 2x takes half as long, and 0.5x takes twice as long. It also applies to what's already in your casks.",
+    "config.keg.wine.name": "Wine speed",
+    "config.keg.wine.desc": "How many times faster than the base game a keg makes wine. 1x is the base game's speed, 2x takes half as long, and 0.5x takes twice as long. It also applies to what's already in your kegs.",
+    "config.keg.juice.name": "Juice speed",
+    "config.keg.juice.desc": "How many times faster than the base game a keg makes juice. 1x is the base game's speed, 2x takes half as long, and 0.5x takes twice as long. It also applies to what's already in your kegs.",
+    "config.keg.beer.name": "Beer speed",
+    "config.keg.beer.desc": "How many times faster than the base game a keg makes beer. 1x is the base game's speed, 2x takes half as long, and 0.5x takes twice as long. It also applies to what's already in your kegs.",
+    "config.keg.pale-ale.name": "Pale ale speed",
+    "config.keg.pale-ale.desc": "How many times faster than the base game a keg makes pale ale. 1x is the base game's speed, 2x takes half as long, and 0.5x takes twice as long. It also applies to what's already in your kegs.",
+    "config.keg.mead.name": "Mead speed",
+    "config.keg.mead.desc": "How many times faster than the base game a keg makes mead. 1x is the base game's speed, 2x takes half as long, and 0.5x takes twice as long. It also applies to what's already in your kegs.",
+    "config.keg.green-tea.name": "Green tea speed",
+    "config.keg.green-tea.desc": "How many times faster than the base game a keg makes green tea. 1x is the base game's speed, 2x takes half as long, and 0.5x takes twice as long. It also applies to what's already in your kegs.",
+    "config.keg.coffee.name": "Coffee speed",
+    "config.keg.coffee.desc": "How many times faster than the base game a keg makes coffee. 1x is the base game's speed, 2x takes half as long, and 0.5x takes twice as long. It also applies to what's already in your kegs.",
+    "config.keg.vinegar.name": "Vinegar speed",
+    "config.keg.vinegar.desc": "How many times faster than the base game a keg makes vinegar. 1x is the base game's speed, 2x takes half as long, and 0.5x takes twice as long. It also applies to what's already in your kegs."
 }
