@@ -36,6 +36,24 @@ public class HighlightRulesTests
         Assert.False(HighlightRules.ShouldHighlight(hasObject: false, hasCrop: true, isDead: true, readyForHarvest: true, highlightEmpty: true, highlightReady: true));
     }
 
+    [Fact]
+    public void ShouldHighlightTree_GrownUntappedTree_IsHighlighted()
+    {
+        Assert.True(HighlightRules.ShouldHighlightTree(canBeTapped: true, isGrown: true, isStump: false, hasObject: false, isSummerGreenRainTree: false, highlightTappable: true));
+    }
+
+    [Theory]
+    [InlineData(false, true, false, false, false, true)] // a type which can't be tapped
+    [InlineData(true, false, false, false, false, true)] // still growing
+    [InlineData(true, true, true, false, false, true)] // a stump
+    [InlineData(true, true, false, true, false, true)] // already has a tapper or something else on it
+    [InlineData(true, true, false, false, true, true)] // a green rain tree in summer
+    [InlineData(true, true, false, false, false, false)] // turned off
+    public void ShouldHighlightTree_OtherTrees_AreNotHighlighted(bool canBeTapped, bool isGrown, bool isStump, bool hasObject, bool isSummerGreenRainTree, bool highlightTappable)
+    {
+        Assert.False(HighlightRules.ShouldHighlightTree(canBeTapped, isGrown, isStump, hasObject, isSummerGreenRainTree, highlightTappable));
+    }
+
     [Theory]
     [InlineData(false, false)]
     [InlineData(true, false)]

@@ -1,8 +1,8 @@
 {
   "Name": "Highlight Crops",
   "Author": "Frank Nielson",
-  "Version": "0.1.2",
-  "Description": "Press a key to highlight the tilled soil which still needs seeds, and the crops which are ready to harvest.",
+  "Version": "0.2.0",
+  "Description": "Press a key to highlight the tilled soil which still needs seeds, the crops which are ready to harvest, and the trees which need a tapper.",
   "UniqueID": "fnielson.HighlightCrops",
   "EntryDll": "HighlightCrops.dll",
   "MinimumApiVersion": "4.0.0",

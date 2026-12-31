@@ -15,6 +15,9 @@ internal class ModConfig
     /// <summary>Whether to highlight crops which are ready to harvest.</summary>
     public bool HighlightReady { get; set; } = true;
 
+    /// <summary>Whether to highlight trees which can be tapped but don't have a tapper.</summary>
+    public bool HighlightTappable { get; set; } = true;
+
     /// <summary>Reset every setting to its default value.</summary>
     public void Reset()
     {
@@ -22,5 +25,6 @@ internal class ModConfig
         this.ToggleKey = defaults.ToggleKey;
         this.HighlightEmpty = defaults.HighlightEmpty;
         this.HighlightReady = defaults.HighlightReady;
+        this.HighlightTappable = defaults.HighlightTappable;
     }
 }
